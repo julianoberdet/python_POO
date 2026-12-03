@@ -48,4 +48,4 @@ class Funcionario(Pessoa):
         print(f"{self.nome} bateu seu ponto")
 
     def estudar(self):
-        print(f"{self.nome} Se especializa para a área de {self.setor}") 
+        print(f"{self.nome} Se especializa para a área de {self.setor}")
