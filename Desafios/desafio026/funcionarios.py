@@ -1,25 +1,23 @@
 from abc import ABC, abstractmethod
 from rich.panel import Panel
-from rich.console import Console
+from rich import print
 class Funcionario(ABC):
-    sal_min = 1612.00
+    sal_min = 1621.00
     INSS = 7.5
     def __init__(self,nome):
         self.nome = nome
-
 
     def analisar_salario(self):
         quantidade = self.calc_sal() / Funcionario.sal_min
         conteudo = f"O salário de [blue bold]{self.nome}[/] ([purple]{type(self).__name__}[/]) é de"
         conteudo += f" [green]R${self.calc_sal():.2f}[/] e corresponde a [yellow]{quantidade:.1f} salários minimos[/]"
         painel = Panel(conteudo,title="Análise de Salário",width=48)
-        console = Console()
-        console.print(painel)
-
+        print(painel)
 
     @abstractmethod
     def calc_sal(self):
         pass
+
 
 class FuncionarioHorista(Funcionario):
     def __init__(self,nome,valor_hora,qtd_horas):
