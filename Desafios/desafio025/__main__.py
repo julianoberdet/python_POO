@@ -3,7 +3,7 @@ from rich import print
 from rich.table import Table
 
 def main():
-    dist = 100
+    dist = 50
 
     viagem = [Moto(dist),Caminhao(dist),Drone(dist)]
 
@@ -11,8 +11,8 @@ def main():
     tabela.add_column("Distância",justify="left")
     tabela.add_column("Tipo",justify="left")
     tabela.add_column("Frete",justify="left")
-    for c in viagem:
-        tabela.add_row(f"{dist}km",f"{type(c).__name__}",f"{c.calc_frete()}")
+    for item in viagem:
+        tabela.add_row(f"{dist}km",f"{type(item).__name__}",f"{item.calc_frete()}")
     print(tabela)
 
 if __name__ == "__main__":
